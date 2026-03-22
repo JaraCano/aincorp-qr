@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Focus Reading</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel aincorp-focus-extension-ui">
+      <header class="panel__head">
+        <h1 class="panel__title">Focus Reading</h1>
+        <p class="panel__sub">Bionic-style emphasis for calmer scanning.</p>
+      </header>
+
+      <section class="panel__section">
+        <label class="row row--toggle">
+          <span class="row__label">Global</span>
+          <input type="checkbox" id="globalToggle" />
+          <span class="row__hint" id="globalHint">Off</span>
+        </label>
+      </section>
+
+      <section class="panel__section">
+        <label class="field">
+          <span class="field__label">Mode</span>
+          <select id="modeSelect" class="field__control">
+            <option value="smart">Smart</option>
+            <option value="first1">First 1</option>
+            <option value="first2">First 2</option>
+            <option value="first3">First 3</option>
+            <option value="first4">First 4</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel__section">
+        <h2 class="section-title">This site</h2>
+        <p class="host" id="hostLabel">—</p>
+        <label class="field">
+          <span class="field__label">Behavior</span>
+          <select id="sitePolicy" class="field__control">
+            <option value="global">Follow global</option>
+            <option value="on">Always on</option>
+            <option value="off">Always off</option>
+          </select>
+        </label>
+      </section>
+
+      <footer class="panel__foot">
+        <button type="button" class="link" id="openOptions">Options</button>
+      </footer>
+    </main>
+    <script src="utils/settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Focus Reading — Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page aincorp-focus-extension-ui">
+      <header class="page__head">
+        <h1 class="page__title">Focus Reading</h1>
+        <p class="page__lede">
+          Tune how emphasis is applied. Site rules here match the popup; use either surface.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2 class="card__title">Defaults</h2>
+        <label class="field row">
+          <span class="field__label">Global reading mode</span>
+          <input type="checkbox" id="optGlobalToggle" />
+        </label>
+        <label class="field">
+          <span class="field__label">Emphasis mode</span>
+          <select id="optMode" class="field__control">
+            <option value="smart">Smart</option>
+            <option value="first1">First 1</option>
+            <option value="first2">First 2</option>
+            <option value="first3">First 3</option>
+            <option value="first4">First 4</option>
+          </select>
+        </label>
+        <p class="help">
+          Smart uses word length: 1–3 letters none; 4–5 first 1; 6–7 first 2; 8–10 first 3; 11+
+          first 4.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 class="card__title">Site rules</h2>
+        <p class="help">
+          Per-hostname overrides. “Follow global” clears the override for that host.
+        </p>
+        <div class="add-row">
+          <input
+            type="text"
+            id="newHost"
+            class="field__control"
+            placeholder="example.com"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <select id="newPolicy" class="field__control field__control--narrow">
+            <option value="global">Follow global</option>
+            <option value="on">Always on</option>
+            <option value="off">Always off</option>
+          </select>
+          <button type="button" id="addSite" class="btn">Save</button>
+        </div>
+        <table class="table" id="siteTable" aria-label="Site overrides">
+          <thead>
+            <tr>
+              <th scope="col">Host</th>
+              <th scope="col">Behavior</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody id="siteTableBody"></tbody>
+        </table>
+        <p class="muted" id="emptySites">No site overrides yet.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card__title">Shortcut</h2>
+        <p class="help">
+          Toggle Focus Reading from the keyboard: open
+          <code>chrome://extensions/shortcuts</code> (or Edge equivalent) and assign
+          “Toggle Focus Reading”. Default suggestion: Alt+Shift+F.
+        </p>
+      </section>
+    </div>
+    <script src="utils/settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
